@@ -21,7 +21,14 @@ public class Starflies_jar extends Item
         {
             context.getLevel().setBlockAndUpdate(context.getClickedPos().above(), ModBlocks.STARFLIES_BLOCK.get().defaultBlockState());
             context.getItemInHand().shrink(1);
-            context.getPlayer().addItem(new ItemStack(ModBlocks.JAR.get()));
+            if (context.getPlayer() != null)
+            {
+                ItemStack jar = new ItemStack(ModBlocks.JAR.get());
+                if (!context.getPlayer().addItem(jar) && !context.getLevel().isClientSide)
+                {
+                    context.getPlayer().drop(jar, false);
+                }
+            }
             return InteractionResult.SUCCESS;
         }
 

@@ -22,9 +22,13 @@ public class RPGlobe extends RP
         if(hand == InteractionHand.OFF_HAND) return InteractionResult.PASS;
         if (player.getItemInHand(hand).is(ModTags.Items.GLOBES) && !parentRocket.getEntityData().get(RE.GLOBE).is(player.getItemInHand(hand).getItem()))
         {
-            player.addItem(parentRocket.getEntityData().get(RE.GLOBE));
+            ItemStack oldGlobe = parentRocket.getEntityData().get(RE.GLOBE).copy();
             parentRocket.getEntityData().set(RE.GLOBE, new ItemStack(player.getItemInHand(hand).getItem()));
             player.getItemInHand(hand).shrink(1);
+            if (!oldGlobe.isEmpty() && !player.addItem(oldGlobe) && !player.level().isClientSide)
+            {
+                player.drop(oldGlobe, false);
+            }
         }
         else
         {

@@ -50,14 +50,22 @@ public class PayloadReceiver
         if (context.player().getMainHandItem().is(ModItems.SPACESHIP_BLUEPRINT_SKETCH))
         {
             context.player().getMainHandItem().shrink(1);
-            context.player().addItem(new ItemStack(ModItems.SPACESHIP_BLUEPRINT.get()));
+            ItemStack blueprint = new ItemStack(ModItems.SPACESHIP_BLUEPRINT.get());
+            if (!context.player().addItem(blueprint))
+            {
+                context.player().drop(blueprint, false);
+            }
             return;
         }
 
         if (context.player().getOffhandItem().is(ModItems.SPACESHIP_BLUEPRINT_SKETCH))
         {
             context.player().getOffhandItem().shrink(1);
-            context.player().addItem(new ItemStack(ModItems.SPACESHIP_BLUEPRINT.get()));
+            ItemStack blueprint = new ItemStack(ModItems.SPACESHIP_BLUEPRINT.get());
+            if (!context.player().addItem(blueprint))
+            {
+                context.player().drop(blueprint, false);
+            }
         }
 
     }

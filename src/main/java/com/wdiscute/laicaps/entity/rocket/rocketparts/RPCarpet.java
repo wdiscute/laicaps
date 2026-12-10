@@ -37,9 +37,13 @@ public class RPCarpet extends RP
         if (hand == InteractionHand.OFF_HAND) return InteractionResult.PASS;
         if (player.getItemInHand(hand).is(ItemTags.WOOL_CARPETS) && !parentRocket.getEntityData().get(carpet).is(player.getItemInHand(hand).getItem()))
         {
-            player.addItem(parentRocket.getEntityData().get(carpet));
+            ItemStack oldCarpet = parentRocket.getEntityData().get(carpet).copy();
             parentRocket.getEntityData().set(carpet, new ItemStack(player.getItemInHand(hand).getItem()));
             player.getItemInHand(hand).shrink(1);
+            if (!oldCarpet.isEmpty() && !player.addItem(oldCarpet) && !player.level().isClientSide)
+            {
+                player.drop(oldCarpet, false);
+            }
             return InteractionResult.SUCCESS;
         }
         else

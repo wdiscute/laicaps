@@ -86,7 +86,11 @@ public class StarfliesBlock extends Block
         {
             stack.consume(1, player);
             player.setItemInHand(hand, stack);
-            player.addItem(new ItemStack(ModBlocks.STARFLIES_JAR.get()));
+            ItemStack starfliesJar = new ItemStack(ModBlocks.STARFLIES_JAR.get());
+            if (!player.addItem(starfliesJar))
+            {
+                player.drop(starfliesJar, false);
+            }
 
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
             return ItemInteractionResult.SUCCESS;
